@@ -10,19 +10,26 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./motion-brew/*": {
+      "types": "./dist/motion-brew/*.d.ts",
+      "import": "./dist/motion-brew/*.js"
     }
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "MOTION-BREW-LICENSE"
   ],
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@types/three": "^0.187.0",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",
     "lucide-react": "^1.75.0",
     "motion": "^14.14.0",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.0",
+    "three": "^0.187.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

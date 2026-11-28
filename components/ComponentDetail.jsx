@@ -8,12 +8,14 @@ import { ArrowUpRight, Bug, Check, Copy, Laptop, Minus, Monitor, Plus, RotateCcw
 import {
   AuthCard,
   AutocompleteSearch,
+  ActivityGrid,
   AnimatedInput,
   AnimatedButton,
   AuroraBackground,
   BarChart,
   BentoDemo,
   BookingCard,
+  BrandBridge,
   BubbleNavigation,
   CanvasShadowLoader,
   CircularLoader,
@@ -54,6 +56,7 @@ import {
   OTPInput,
   ParallaxImage,
   ParticleBackground,
+  PriceCalendar,
   ProgressBar,
   ProgressRingLoader,
   ProUpgradeCard,
@@ -71,6 +74,7 @@ import {
   SpotlightCard,
   SplitText,
   SquareGridLoader,
+  UsageRing,
   StickyScroll,
   StripedBarLoader,
   TabBar,
@@ -88,6 +92,8 @@ import CardPreview from './CardPreview';
 import DUO_FLIP_IMAGES from './duoFlipImages';
 import TravelSearch from './TravelSearch';
 import { SidebarToastDemo, ToastPlayground } from './ToastExamples';
+import { AnimatedListDemo } from './AnimatedListDemo';
+import { HeroVideoDialogDemo } from './HeroVideoDialogDemo';
 import { notifyDynamicIsland } from './dynamicIslandEvents';
 
 const INSTALL_COMMAND = 'npm install novamotion-ui';
@@ -98,6 +104,33 @@ const DEVICE_PRESETS = {
 };
 
 const CUSTOMIZATION_GUIDES = {
+  HeroVideoDialog: {
+    attributes: [
+      ['animationStyle', 'Animation used when opening and closing the video dialog.'],
+      ['videoSrc', 'Embed URL for the video played inside the dialog.'],
+      ['thumbnailSrc', 'Thumbnail image shown before the video opens.'],
+      ['thumbnailAlt', 'Accessible alt text for the thumbnail image.'],
+      ['className', 'Additional Tailwind classes for the outer wrapper.'],
+    ],
+    selectors: [
+      ['The root div className', 'Change layout, spacing, and outer positioning.'],
+      ['The thumbnail button and image classes', 'Adjust thumbnail size, border, shadow, and hover treatment.'],
+      ['The dialog overlay and iframe container classes', 'Customize the modal backdrop, frame, and close button.'],
+    ],
+    source: 'registry/magicui/hero-video-dialog.tsx',
+  },
+  AnimatedList: {
+    attributes: [
+      ['children', 'List items to animate in sequence.'],
+      ['delay', 'Milliseconds between each item appearing.'],
+      ['className', 'Additional Tailwind classes for the list container.'],
+    ],
+    selectors: [
+      ['The list container className', 'Change layout, spacing, and alignment of the animated items.'],
+      ['Each item wrapper', 'Customize item width, padding, and animation presentation.'],
+    ],
+    source: 'registry/magicui/animated-list.tsx',
+  },
   AuthCard: {
     attributes: [
       ['defaultMode', 'Initial form view: "signin" or "signup".'],
@@ -212,6 +245,13 @@ const CUSTOMIZATION_GUIDES = {
     ],
     source: 'packages/novamotion-ui/src/MonthCalendar.tsx',
   },
+  PriceCalendar: {
+    attributes: [
+      ['onRangeChange', 'Called when dates are selected with { start, end }, where each value is a Date or null. Ranges can span months and years.'],
+      ['className', 'Additional Tailwind classes for the year calendar surface.'],
+    ],
+    source: 'packages/novamotion-ui/src/PriceCalendar.tsx',
+  },
   DateRangeCalendar: {
     attributes: [
       ['checkIn / checkOut', 'Control the selected stay dates; omit either prop to manage that side internally.'],
@@ -252,6 +292,44 @@ const CUSTOMIZATION_GUIDES = {
       ['className', 'Additional Tailwind classes for the card width and layout.'],
     ],
     source: 'packages/novamotion-ui/src/ProUpgradeCard.tsx',
+  },
+  BrandBridge: {
+    attributes: [
+      ['brands', 'Up to eight { id, name, colors, logo } brand objects.'],
+      ['defaultConnected', 'Brand ids connected on the first render.'],
+      ['autoplay', 'Automatically connect brands in random order.'],
+      ['onToggle', 'Called with a brand id and whether it is now connected.'],
+      ['title / description', 'Heading and supporting copy below the graphic.'],
+      ['hub', 'Custom React node rendered in the center.'],
+      ['particles', 'Ambient particle count, from 0 to 240.'],
+      ['speed', 'Comet animation speed multiplier.'],
+      ['className', 'Additional Tailwind classes for the outer card.'],
+    ],
+    source: 'packages/novamotion-ui/src/motion-brew/brand-bridge.tsx',
+  },
+  UsageRing: {
+    attributes: [
+      ['title', 'Heading displayed above the usage ring.'],
+      ['metrics', 'Resource metrics with label, value, goal, and unit.'],
+      ['segments', 'Number of segments around the ring.'],
+      ['hues', 'Start and end HSL hue values for the ring gradient.'],
+      ['className', 'Additional Tailwind classes for the outer card.'],
+    ],
+    source: 'packages/novamotion-ui/src/motion-brew/usage-ring.tsx',
+  },
+  ActivityGrid: {
+    attributes: [
+      ['title', 'Card heading, defaulting to "Focus sessions".'],
+      ['data', 'One activity value per day, oldest first and today last.'],
+      ['endDate', 'The last date represented in data.'],
+      ['unit', 'Singular unit label used by the card tooltip.'],
+      ['palette', 'Ready-made ink, green, violet, mint, amber, or sky ramp.'],
+      ['colors', 'Custom four-color ramp overriding palette.'],
+      ['cellSize', 'Preferred square size in pixels.'],
+      ['showStats', 'Show the streak and activity stat tiles.'],
+      ['className', 'Additional Tailwind classes for the outer card.'],
+    ],
+    source: 'packages/novamotion-ui/src/motion-brew/activity-grid.tsx',
   },
   ToastStack: {
     attributes: [
@@ -328,6 +406,13 @@ const ATTRIBUTES_BY_TYPE = {
     ['src / beforeSrc / afterSrc', 'Image URL or comparison image URLs, depending on the component.'],
     ['alt', 'Accessible image description.'],
     ['className', 'Additional Tailwind classes for the image wrapper.'],
+  ],
+  video: [
+    ['videoSrc', 'Embed URL for the video played inside the dialog.'],
+    ['thumbnailSrc', 'Thumbnail image shown before the video opens.'],
+    ['thumbnailAlt', 'Accessible alt text for the thumbnail image.'],
+    ['animationStyle', 'Animation used when opening and closing the video dialog.'],
+    ['className', 'Additional Tailwind classes for the outer wrapper.'],
   ],
   gallery: [
     ['images', 'Array of image objects with src, alt, and label.'],
@@ -554,10 +639,34 @@ const COMPONENTS = {
     Component: ProUpgradeCard,
     type: 'card',
   },
+  'brand-bridge': {
+    name: 'BrandBridge',
+    description: 'An interactive integration card that connects brand tiles to a central hub with animated wires, comets, and particles.',
+    Component: BrandBridge,
+    type: 'card',
+  },
+  'usage-ring': {
+    name: 'UsageRing',
+    description: 'An animated plan usage ring with segmented progress, odometer numbers, and resource tabs.',
+    Component: UsageRing,
+    type: 'card',
+  },
   'bento-demo': {
     name: 'BentoDemo',
     description: 'A responsive feature grid with animated files, notifications, integrations, and an interactive calendar.',
     Component: BentoDemo,
+    type: 'layout',
+  },
+  'animated-list': {
+    name: 'AnimatedList',
+    description: 'A list that animates items in sequence with smooth enter transitions.',
+    Component: AnimatedListDemo,
+    type: 'layout',
+  },
+  'activity-grid': {
+    name: 'ActivityGrid',
+    description: 'A responsive year of activity displayed as an interactive heatmap with streak stats and keyboard navigation.',
+    Component: ActivityGrid,
     type: 'layout',
   },
   'typewriter-text': {
@@ -632,6 +741,12 @@ const COMPONENTS = {
     Component: DateRangeCalendar,
     type: 'calendar',
   },
+  'price-calendar': {
+    name: 'PriceCalendar',
+    description: 'A fare calendar with lowest-price hints and interactive travel date-range selection.',
+    Component: PriceCalendar,
+    type: 'calendar',
+  },
   'dock-navigation': {
     name: 'DockNavigation',
     description: 'A compact dock-style navigation with active feedback.',
@@ -704,6 +819,12 @@ const COMPONENTS = {
     description: 'Drag the range control to compare before and after images.',
     Component: ImageCompare,
     type: 'image',
+  },
+  'hero-video-dialog': {
+    name: 'HeroVideoDialog',
+    description: 'A thumbnail that opens a polished animated video dialog.',
+    Component: HeroVideoDialogDemo,
+    type: 'video',
   },
   'duo-flip': {
     name: 'DuoFlip',
@@ -954,6 +1075,186 @@ export default function Example() {
 }`;
   }
 
+  if (componentName === 'ActivityGrid') {
+    return `import { ActivityGrid } from "novamotion-ui";
+
+export default function Example() {
+  return (
+    <ActivityGrid
+      title="Focus sessions"
+      unit="session"
+      palette="green"
+      showStats
+    />
+  );
+}`;
+  }
+
+  if (componentName === 'BrandBridge') {
+    return `import { BrandBridge, BRANDS } from "novamotion-ui";
+
+export default function Example() {
+  return (
+    <BrandBridge
+      brands={BRANDS}
+      title="All your tools, one hub"
+      description="Connect the apps your team already uses."
+      onToggle={(id, connected) =>
+        console.log(id, connected ? "connected" : "disconnected")
+      }
+    />
+  );
+}`;
+  }
+
+  if (componentName === 'UsageRing') {
+    return `import { UsageRing } from "novamotion-ui";
+
+export default function Example() {
+  return (
+    <UsageRing
+      title="Plan usage"
+      metrics={[
+        { label: "API", value: 270, goal: 600, unit: "K calls" },
+        { label: "Storage", value: 19, goal: 30, unit: "GB" },
+        { label: "Seats", value: 19, goal: 20, unit: "seats" },
+      ]}
+    />
+  );
+}`;
+  }
+
+  if (componentName === 'HeroVideoDialog') {
+    return `import { HeroVideoDialog } from "@/registry/magicui/hero-video-dialog"
+
+export function HeroVideoDialogDemo() {
+  return (
+    <div className="relative">
+      <HeroVideoDialog
+        className="block dark:hidden"
+        animationStyle="from-center"
+        videoSrc="https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb"
+        thumbnailSrc="https://startup-template-sage.vercel.app/hero-light.png"
+        thumbnailAlt="Hero Video"
+      />
+      <HeroVideoDialog
+        className="hidden dark:block"
+        animationStyle="from-center"
+        videoSrc="https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb"
+        thumbnailSrc="https://startup-template-sage.vercel.app/hero-dark.png"
+        thumbnailAlt="Hero Video"
+      />
+    </div>
+  )
+}`;
+  }
+
+  if (componentName === 'AnimatedList') {
+    return `"use client"
+
+import { cn } from "@/lib/utils"
+import { AnimatedList } from "@/registry/magicui/animated-list"
+
+interface Item {
+  name: string
+  description: string
+  icon: string
+  color: string
+  time: string
+}
+
+let notifications = [
+  {
+    name: "Payment received",
+    description: "Magic UI",
+    time: "15m ago",
+
+    icon: "💸",
+    color: "#00C9A7",
+  },
+  {
+    name: "User signed up",
+    description: "Magic UI",
+    time: "10m ago",
+    icon: "👤",
+    color: "#FFB800",
+  },
+  {
+    name: "New message",
+    description: "Magic UI",
+    time: "5m ago",
+    icon: "💬",
+    color: "#FF3D71",
+  },
+  {
+    name: "New event",
+    description: "Magic UI",
+    time: "2m ago",
+    icon: "🗞️",
+    color: "#1E86FF",
+  },
+]
+
+notifications = Array.from({ length: 10 }, () => notifications).flat()
+
+const Notification = ({ name, description, icon, color, time }: Item) => {
+  return (
+    <figure
+      className={cn(
+        "relative mx-auto min-h-fit w-full max-w-[400px] cursor-pointer overflow-hidden rounded-2xl p-4",
+        "transition-all duration-200 ease-in-out hover:scale-[103%]",
+        "bg-white [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
+        "transform-gpu dark:bg-transparent dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] dark:backdrop-blur-md dark:[border:1px_solid_rgba(255,255,255,.1)]"
+      )}
+    >
+      <div className="flex flex-row items-center gap-3">
+        <div
+          className="flex size-10 items-center justify-center rounded-2xl"
+          style={{
+            backgroundColor: color,
+          }}
+        >
+          <span className="text-lg">{icon}</span>
+        </div>
+        <div className="flex flex-col overflow-hidden">
+          <figcaption className="flex flex-row items-center text-lg font-medium whitespace-pre dark:text-white">
+            <span className="text-sm sm:text-lg">{name}</span>
+            <span className="mx-1">·</span>
+            <span className="text-xs text-gray-500">{time}</span>
+          </figcaption>
+          <p className="text-sm font-normal dark:text-white/60">
+            {description}
+          </p>
+        </div>
+      </div>
+    </figure>
+  )
+}
+
+export function AnimatedListDemo({
+  className,
+}: {
+  className?: string
+}) {
+  return (
+    <div
+      className={cn(
+        "relative flex h-[500px] w-full flex-col overflow-hidden rounded-lg bg-[#F5F5F5] p-6 dark:bg-[#09090B]",
+        className
+      )}
+    >
+      <AnimatedList>
+        {notifications.map((item, idx) => (
+          <Notification {...item} key={idx} />
+        ))}
+      </AnimatedList>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#F5F5F5] dark:from-[#09090B]"></div>
+    </div>
+  )
+}`;
+  }
+
   if (componentName === 'ToastStack') {
     return language === 'TSX'
       ? `'use client';
@@ -1147,6 +1448,7 @@ export default function Example() {
     ProgressBar: ' value={68} label="Upload progress"',
     MonthCalendar: ' weekStartsOn={1} onChange={(date) => console.log("Selected:", date)}',
     DateRangeCalendar: ' numberOfMonths={2} onChange={(range) => console.log("Stay dates:", range)}',
+    PriceCalendar: ' onRangeChange={(range) => console.log("Travel dates:", range)}',
     FloatingInput: ' label="Email address" type="email"',
     AnimatedInput: ' label="Search projects"',
     ToggleSwitch: ' label="Enable notifications"',
@@ -1610,6 +1912,7 @@ export default function ComponentDetail({ slug }) {
             calendar: 'Calendar',
             cursor: 'Cursor',
             image: 'Images',
+            video: 'Video',
             gallery: 'Galleries',
             loader: 'Loaders',
             form: 'Forms',
@@ -1623,6 +1926,8 @@ export default function ComponentDetail({ slug }) {
   const renderComponent = () =>
     detail.name === 'BentoDemo' ? (
       <BentoDemo className="w-full" />
+    ) : detail.name === 'ActivityGrid' ? (
+      <ActivityGrid className="mx-auto w-full max-w-[760px]" />
     ) : detail.name === 'TravelSearch' ? (
       <Preview
         className="mx-auto"
@@ -1746,6 +2051,17 @@ export default function ComponentDetail({ slug }) {
           setDetailNotice(`Selected ${date.toLocaleDateString()}.`)
         }
       />
+    ) : detail.name === 'PriceCalendar' ? (
+      <Preview
+        className="mx-auto"
+        onRangeChange={({ start, end }) =>
+          setDetailNotice(
+            end
+              ? `Travel dates selected: ${start.toLocaleDateString()}–${end.toLocaleDateString()}.`
+              : `Start date selected: ${start.toLocaleDateString()}. Choose an end date.`,
+          )
+        }
+      />
     ) : (
       <Preview />
     );
@@ -1775,16 +2091,26 @@ export default function ComponentDetail({ slug }) {
     .slice(0, 4)
     .map(([itemSlug, item]) => ({ name: item.name, href: `/components/${itemSlug}` }));
 
+  const isRegistryComponent = customization?.source?.startsWith('registry/');
+  const installCommand = isRegistryComponent
+    ? `npx shadcn@latest add @magicui/${slug}`
+    : INSTALL_COMMAND;
   const accordionSections = [
     {
       id: 'install',
       title: 'Install',
       content: (
         <div className="space-y-3 text-[13.5px] text-[#52525B]">
-          <p>Install the NovaMotion UI package in your project:</p>
-          <CodeSnippetBox code={INSTALL_COMMAND} />
+          <p>
+            {isRegistryComponent
+              ? 'Add the component to your project:'
+              : 'Install the NovaMotion UI package in your project:'}
+          </p>
+          <CodeSnippetBox code={installCommand} />
           <p className="text-[12px] leading-relaxed text-[#71717A]">
-            NovaMotion UI is prepared for npm publishing, but is not published yet. Tailwind CSS is required.
+            {isRegistryComponent
+              ? 'This component uses Tailwind CSS and Motion. Make sure your project has the required dependencies configured.'
+              : 'NovaMotion UI is prepared for npm publishing, but is not published yet. Tailwind CSS is required.'}
           </p>
         </div>
       ),

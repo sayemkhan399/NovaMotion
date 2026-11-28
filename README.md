@@ -18,6 +18,18 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Motion Brew components
+
+```tsx
+import { HoldToConfirm } from "novamotion-ui/motion-brew/hold-to-confirm";
+
+export function DeleteAction() {
+  return <HoldToConfirm onConfirm={() => console.log("Confirmed")}>Hold to delete</HoldToConfirm>;
+}
+```
+
+The 100 MIT-licensed component sources are vendored in the local UI package at `packages/novamotion-ui/src/motion-brew` and exported as individual reusable components. The [upstream repository](https://github.com/easiblu/motion-brew-components) documents their props. The Motion Brew HTTP MCP server is configured in `.mcp.json`.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

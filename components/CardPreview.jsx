@@ -2,12 +2,14 @@
 
 import React, { useState } from 'react';
 import {
+  BrandBridge,
   FlipCard,
   GradientCard,
   GlassCard,
   ProUpgradeCard,
   SpotlightCard,
   TiltCard,
+  UsageRing,
 } from 'novamotion-ui';
 
 const IMAGES = {
@@ -61,6 +63,28 @@ export default function CardPreview({ componentName, onAction }) {
     setActionLabel(message);
     onAction?.(message);
   };
+
+  if (componentName === 'UsageRing') {
+    return (
+      <UsageRing
+        className="!max-w-none"
+        title="Plan usage"
+      />
+    );
+  }
+
+  if (componentName === 'BrandBridge') {
+    return (
+      <BrandBridge
+        className="!max-w-none"
+        title="All your tools, one hub"
+        description="Tap a logo to connect it. Tap again to disconnect."
+        onToggle={(id, connected) =>
+          notify(`${id} ${connected ? 'connected' : 'disconnected'}.`)
+        }
+      />
+    );
+  }
 
   if (componentName === 'ProUpgradeCard') {
     return (

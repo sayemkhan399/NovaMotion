@@ -19,6 +19,7 @@ export const COMPONENT_SLUGS = [
   'booking-card',
   'pro-upgrade-card',
   'bento-demo',
+  'animated-list',
   'auth-card',
   'typewriter-text',
   'text-reveal',
@@ -38,12 +39,14 @@ export const COMPONENT_SLUGS = [
   'tab-bar',
   'month-calendar',
   'date-range-calendar',
+  'price-calendar',
   'custom-cursor',
   'cursor-trail',
   'cursor-follower',
   'image-reveal',
   'parallax-image',
   'image-compare',
+  'hero-video-dialog',
   'morphing-loader',
   'circular-loader',
   'progress-bar',
@@ -79,22 +82,24 @@ export const COMPONENT_SLUGS = [
 ];
 
 const categoryForSlug = (slug) => {
-  if (slug === 'bento-demo') return 'Layouts';
+  if (slug === 'bento-demo' || slug === 'animated-list' || slug === 'activity-grid') return 'Layouts';
   if (slug === 'travel-search' || slug === 'search-bar' || slug === 'autocomplete-search') return 'Search';
   if (slug === 'device-frame') return 'Frames';
   if (slug === 'auth-card') return 'Forms';
-  if (slug === 'month-calendar' || slug === 'date-range-calendar') return 'Calendar';
+  if (slug === 'month-calendar' || slug === 'date-range-calendar' || slug === 'price-calendar') return 'Calendar';
   if (slug.endsWith('-chart')) return 'Charts';
   if (slug === 'rating-input' || slug === 'toast' || slug === 'toast-stack') return 'Feedback';
   if (slug === 'social') return 'Buttons';
   if (slug.endsWith('-button')) return 'Buttons';
   if (slug.endsWith('-card')) return 'Cards';
+  if (slug === 'usage-ring') return 'Cards';
   if (slug.endsWith('-text')) return 'Text';
   if (slug.endsWith('-background')) return 'Backgrounds';
   if (slug.includes('navigation') || slug === 'dynamic-island' || slug === 'tab-bar') return 'Navigation';
   if (slug.startsWith('floating-nav') || slug.startsWith('dock-') || slug.startsWith('bubble-') || slug.startsWith('sidebar-')) return 'Navigation';
   if (slug.startsWith('custom-cursor') || slug.startsWith('cursor-')) return 'Cursor';
   if (slug.includes('gallery') || slug === 'duo-flip' || slug === 'thumbnail-carousel') return 'Galleries';
+  if (slug === 'hero-video-dialog') return 'Video';
   if (slug.includes('image')) return 'Images';
   if (slug.includes('loader') || slug === 'progress-bar') return 'Loaders';
   if (slug.includes('input') || slug === 'toggle-switch' || slug === 'otp-input') return 'Forms';

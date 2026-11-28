@@ -13,6 +13,12 @@ export { MasonryGallery, ThumbnailCarousel } from "./Galleries.js";
 export type { GalleryImagesProps } from "./Galleries.js";
 export { CourseCard } from "./CourseCard.js";
 export type { CourseCardProps } from "./CourseCard.js";
+export { BrandBridge, BRANDS } from "./motion-brew/brand-bridge.js";
+export type { BridgeBrand, BrandBridgeProps } from "./motion-brew/brand-bridge.js";
+export { ActivityGrid, ACTIVITY_PALETTES } from "./motion-brew/activity-grid.js";
+export type { ActivityGridProps } from "./motion-brew/activity-grid.js";
+export { UsageRing } from "./motion-brew/usage-ring.js";
+export type { UsageMetric, UsageRingProps } from "./motion-brew/usage-ring.js";
 export { BentoCard, BentoDemo, BentoGrid } from "./BentoGrid.js";
 export type { BentoCardProps, BentoGridProps } from "./BentoGrid.js";
 export { ProUpgradeCard } from "./ProUpgradeCard.js";
@@ -34,6 +40,8 @@ export type { BookingCardProps, BookingSlot } from "./BookingCard.js";
 export { GsapInteractive } from "./GsapInteractive.js";
 export { MonthCalendar } from "./MonthCalendar.js";
 export type { MonthCalendarProps } from "./MonthCalendar.js";
+export { PriceCalendar } from "./PriceCalendar.js";
+export type { PriceCalendarProps, PriceCalendarRange } from "./PriceCalendar.js";
 export { DateRangeCalendar } from "./DateRangeCalendar.js";
 export type {
   DateRangeCalendarProps,

@@ -34,6 +34,20 @@ export function Example() {
 }
 ```
 
+## Motion Brew components
+
+The 100 MIT-licensed components from Motion Brew are included in `src/motion-brew` and can be imported individually from the package:
+
+```tsx
+import { HoldToConfirm } from "novamotion-ui/motion-brew/hold-to-confirm";
+
+export function DeleteAction() {
+  return <HoldToConfirm onConfirm={() => console.log("Confirmed")}>Hold to delete</HoldToConfirm>;
+}
+```
+
+Use the component's kebab-case source filename as the import path. The original source is in `src/motion-brew`, and the compiled package includes the components and their license. Components that use GSAP or Three.js need those packages available in the consuming app.
+
 Available buttons: `AnimatedButton`, `MagneticButton`, `GradientButton`, `GlowButton`, `ShimmerButton`, `RippleButton`, `LiquidGlassButton`, and `Social`.
 `Social` renders Google, GitHub, and Apple sign-in buttons. Use `onProviderClick` to connect your provider flow; rejected promises are displayed as errors.
 

@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import {
   AuthCard,
   AutocompleteSearch,
+  ActivityGrid,
   AnimatedInput,
   AnimatedButton,
   AuroraBackground,
@@ -47,6 +48,7 @@ import {
   OTPInput,
   ParallaxImage,
   ParticleBackground,
+  PriceCalendar,
   ProgressBar,
   ProgressRingLoader,
   ProUpgradeCard,
@@ -78,31 +80,36 @@ import {
 import CardPreview from './CardPreview';
 import GalleryDemos from './GalleryDemos';
 import DUO_FLIP_IMAGES from './duoFlipImages';
+import { AnimatedListDemo } from './AnimatedListDemo';
+import { HeroVideoDialogDemo } from './HeroVideoDialogDemo';
 import TravelSearch from './TravelSearch';
 
 const CATEGORIES = [
-  { name: 'All', count: 74 },
+  { name: 'All', count: 80 },
   { name: 'Buttons', count: 8 },
-  { name: 'Cards', count: 8 },
+  { name: 'Cards', count: 10 },
   { name: 'Search', count: 3 },
   { name: 'Frames', count: 1 },
   { name: 'Text', count: 5 },
   { name: 'Backgrounds', count: 5 },
   { name: 'Navigation', count: 6 },
-  { name: 'Calendar', count: 2 },
+  { name: 'Calendar', count: 3 },
   { name: 'Cursor', count: 3 },
   { name: 'Images', count: 3 },
+  { name: 'Video', count: 1 },
   { name: 'Loaders', count: 15 },
   { name: 'Forms', count: 5 },
   { name: 'Scroll', count: 3 },
   { name: 'Charts', count: 3 },
   { name: 'Galleries', count: 4 },
   { name: 'Feedback', count: 3 },
-  { name: 'Layouts', count: 1 },
+  { name: 'Layouts', count: 3 },
 ];
 
 const LAYOUT_COMPONENTS = [
   { slug: 'bento-demo', name: 'BentoDemo', description: 'A responsive feature grid with animated file, notification, integration, and calendar previews.' },
+  { slug: 'animated-list', name: 'AnimatedList', description: 'A list that animates items in sequence with smooth enter transitions.' },
+  { slug: 'activity-grid', name: 'ActivityGrid', description: 'A responsive yearly heatmap with activity totals, streak stats, and animated grid states.' },
 ];
 
 const BUTTON_COMPONENTS = [
@@ -128,6 +135,8 @@ const BUTTON_PREVIEWS = {
 };
 
 const CARD_COMPONENTS = [
+  { slug: 'brand-bridge', name: 'BrandBridge', description: 'Animated brand integrations connect to a central hub with interactive wires.' },
+  { slug: 'usage-ring', name: 'UsageRing', description: 'Animated segmented usage ring with odometer metrics and resource tabs.' },
   { slug: 'spotlight-card', name: 'SpotlightCard', description: 'A pointer-tracked glow illuminates the card.' },
   { slug: 'tilt-card', name: 'TiltCard', description: 'Tilts in 3D as you move your pointer.' },
   { slug: 'glass-card', name: 'GlassCard', description: 'A translucent glass surface with a soft blur.' },
@@ -166,6 +175,7 @@ const NAVIGATION_COMPONENTS = [
 const CALENDAR_COMPONENTS = [
   { slug: 'month-calendar', name: 'MonthCalendar', description: 'An interactive monthly calendar with event markers and keyboard navigation.' },
   { slug: 'date-range-calendar', name: 'DateRangeCalendar', description: 'An animated check-in and check-out date picker with a live night count.' },
+  { slug: 'price-calendar', name: 'PriceCalendar', description: 'A fare calendar with lowest-price hints and interactive travel date-range selection.' },
 ];
 
 const CURSOR_COMPONENTS = [
@@ -178,6 +188,10 @@ const IMAGE_COMPONENTS = [
   { slug: 'image-reveal', name: 'ImageReveal', description: 'A light sweep reveals an image on hover.' },
   { slug: 'parallax-image', name: 'ParallaxImage', description: 'An image shifts with pointer movement.' },
   { slug: 'image-compare', name: 'ImageCompare', description: 'Drag the slider to compare two images.' },
+];
+
+const VIDEO_COMPONENTS = [
+  { slug: 'hero-video-dialog', name: 'HeroVideoDialog', description: 'A thumbnail that opens a polished animated video dialog.' },
 ];
 
 const LOADER_COMPONENTS = [
@@ -244,6 +258,7 @@ const ALL_COMPONENTS = [
   ...CALENDAR_COMPONENTS.map((component) => ({ ...component, category: 'Calendar' })),
   ...CURSOR_COMPONENTS.map((component) => ({ ...component, category: 'Cursor' })),
   ...IMAGE_COMPONENTS.map((component) => ({ ...component, category: 'Images' })),
+  ...VIDEO_COMPONENTS.map((component) => ({ ...component, category: 'Video' })),
   ...LOADER_COMPONENTS.map((component) => ({ ...component, category: 'Loaders' })),
   ...FORM_COMPONENTS.map((component) => ({ ...component, category: 'Forms' })),
   ...SEARCH_COMPONENTS.map((component) => ({ ...component, category: 'Search' })),
@@ -257,6 +272,8 @@ const COMPONENT_PREVIEWS = {
   ...BUTTON_PREVIEWS,
   ...Object.fromEntries(CARD_COMPONENTS.map((component) => [component.name, null])),
   BentoDemo,
+  AnimatedList: AnimatedListDemo,
+  ActivityGrid,
   BookingCard,
   ProUpgradeCard,
   TypewriterText,
@@ -271,6 +288,7 @@ const COMPONENT_PREVIEWS = {
   MeteorsBackground,
   MonthCalendar,
   DateRangeCalendar,
+  PriceCalendar,
   FloatingNavbar,
   DockNavigation,
   SidebarNavigation,
@@ -283,6 +301,7 @@ const COMPONENT_PREVIEWS = {
   ImageReveal,
   ParallaxImage,
   ImageCompare,
+  HeroVideoDialog: HeroVideoDialogDemo,
   MorphingLoader,
   CircularLoader,
   ProgressBar,
@@ -356,6 +375,7 @@ export default function Components() {
     'Calendar',
     'Cursor',
     'Images',
+    'Video',
     'Loaders',
     'Forms',
     'Scroll',
@@ -596,16 +616,22 @@ export default function Components() {
 
                       <div
                         key={`${component.slug}-${previewRevisions[component.slug] ?? 0}`}
-                        className={`my-4 flex min-h-[230px] flex-1 items-center justify-center overflow-hidden rounded-[17px] border border-black/[0.045] bg-[#F8F8F8] px-3 py-5 sm:my-5 sm:px-4 ${
+                        className={`my-4 flex min-h-[230px] flex-1 items-center justify-center overflow-hidden rounded-[17px] border border-black/[0.045] px-3 py-5 sm:my-5 sm:px-4 ${
                           component.name === 'BentoDemo'
                             ? '!min-h-0 !overflow-visible !rounded-none !border-0 !bg-transparent !px-0 !py-0'
-                            : ''
+                            : component.name === 'AnimatedList'
+                              ? 'bg-[#F5F5F5] !p-0'
+                              : 'bg-[#F8F8F8]'
                         }`}
                       >
                         {component.name === 'BookingCard' ? (
                           <BookingCard className="w-full" />
                         ) : component.name === 'BentoDemo' ? (
                           <BentoDemo className="w-full" />
+                        ) : component.name === 'ActivityGrid' ? (
+                          <ActivityGrid className="w-full" />
+                        ) : component.name === 'PriceCalendar' ? (
+                          <PriceCalendar className="w-full" />
                         ) : component.name === 'CourseCard' ? (
                           <CourseCard className="mx-auto" />
                         ) : component.name === 'AuthCard' ? (
