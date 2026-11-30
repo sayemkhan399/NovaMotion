@@ -89,6 +89,8 @@ export type {
   WaveDotsLoaderProps,
 } from "./Loaders.js";
 export { AutocompleteSearch, SearchBar } from "./Search.js";
+export { Seek } from "./Seek.js";
+export type { SeekProps } from "./Seek.js";
 export type {
   AutocompleteOption,
   AutocompleteSearchProps,

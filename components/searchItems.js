@@ -76,6 +76,7 @@ export const COMPONENT_SLUGS = [
   'rating-input',
   'toast',
   'toast-stack',
+  'huddle',
   'scroll-reveal',
   'scroll-parallax',
   'sticky-scroll',
@@ -88,7 +89,7 @@ const categoryForSlug = (slug) => {
   if (slug === 'auth-card') return 'Forms';
   if (slug === 'month-calendar' || slug === 'date-range-calendar' || slug === 'price-calendar') return 'Calendar';
   if (slug.endsWith('-chart')) return 'Charts';
-  if (slug === 'rating-input' || slug === 'toast' || slug === 'toast-stack') return 'Feedback';
+  if (slug === 'rating-input' || slug === 'toast' || slug === 'toast-stack' || slug === 'huddle') return 'Feedback';
   if (slug === 'social') return 'Buttons';
   if (slug.endsWith('-button')) return 'Buttons';
   if (slug.endsWith('-card')) return 'Cards';

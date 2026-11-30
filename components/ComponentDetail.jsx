@@ -37,7 +37,6 @@ import {
   GradientButton,
   GradientCard,
   GradientText,
-  GsapInteractive,
   GridBackground,
   GlassCard,
   GlowButton,
@@ -63,6 +62,7 @@ import {
   RatingInput,
   RippleButton,
   SearchBar,
+  Seek,
   ScrambleText,
   ScrollParallax,
   ScrollReveal,
@@ -95,6 +95,7 @@ import { SidebarToastDemo, ToastPlayground } from './ToastExamples';
 import { AnimatedListDemo } from './AnimatedListDemo';
 import { HeroVideoDialogDemo } from './HeroVideoDialogDemo';
 import { notifyDynamicIsland } from './dynamicIslandEvents';
+import { Huddle } from './Huddle';
 
 const INSTALL_COMMAND = 'npm install novamotion-ui';
 const DEVICE_PRESETS = {
@@ -102,8 +103,99 @@ const DEVICE_PRESETS = {
   laptop: { label: 'Laptop', width: 1024, height: 768, Icon: Laptop },
   mobile: { label: 'Mobile', width: 390, height: 844, Icon: Smartphone },
 };
+const FLOATING_NAV_LEFT_LINKS = [
+  { label: 'Projects', href: '#projects' },
+  { label: 'Services', href: '#services' },
+];
+const FLOATING_NAV_RIGHT_LINKS = [
+  { label: 'Contact', href: '#contact' },
+  { label: 'More', href: '#more' },
+];
+
+function FloatingProjectNav({ onStartProject }) {
+  const renderLinks = (links) =>
+    links.map((item) => (
+      <Link
+        key={item.label}
+        href={item.href}
+        className="whitespace-nowrap text-[10px] font-medium tracking-[-0.01em] text-[#52525B] transition-colors hover:text-[#18181B] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] sm:text-[13px]"
+      >
+        {item.label}
+      </Link>
+    ));
+
+  return (
+    <nav
+      aria-label="Project navigation"
+      className="relative mx-auto w-full max-w-[760px] select-none overflow-hidden rounded-[18px] border border-[#E4E4E7] bg-white px-1.5 py-2 font-sans shadow-[0_12px_36px_rgba(24,24,27,0.08)] sm:rounded-[24px] sm:px-5 sm:py-3"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-[#16A34A]/[0.1] to-transparent"
+      />
+      <div className="relative flex w-full flex-nowrap items-center justify-between gap-1 sm:gap-x-5">
+        <div className="flex min-w-0 flex-1 items-center justify-around gap-0.5 sm:justify-end sm:gap-6">
+          {renderLinks(FLOATING_NAV_LEFT_LINKS)}
+        </div>
+
+        <button
+          type="button"
+          onClick={onStartProject}
+          className="group relative inline-flex shrink-0 items-center justify-center gap-1 overflow-hidden rounded-[10px] border border-[#15803D] bg-gradient-to-b from-[#15803D] to-[#16A34A] px-1.5 py-2 text-[9px] font-semibold tracking-[-0.015em] text-white shadow-[0_4px_12px_rgba(22,163,74,0.22)] transition-transform duration-200 hover:from-[#166534] hover:to-[#15803D] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] sm:gap-2 sm:rounded-[14px] sm:px-5 sm:py-3 sm:text-[15px]"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+          />
+          <span className="relative z-10 flex size-4 shrink-0 items-center justify-center rounded-full bg-white text-[#15803D] sm:size-6">
+            <svg
+              width="11"
+              height="11"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M8.5 8L4.5 12L8.5 16M15.5 8L19.5 12L15.5 16M13.2 6.8L10.8 17.2"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span className="relative z-10 whitespace-nowrap leading-none">
+            Start a Project
+          </span>
+        </button>
+
+        <div className="flex min-w-0 flex-1 items-center justify-around gap-0.5 sm:justify-start sm:gap-6">
+          {renderLinks(FLOATING_NAV_RIGHT_LINKS)}
+        </div>
+      </div>
+    </nav>
+  );
+}
 
 const CUSTOMIZATION_GUIDES = {
+  Seek: {
+    attributes: [
+      ['give', 'Amount of magnetic pointer response while the closed control is resting.'],
+      ['spring', 'Spring tuning value for the open and close width animation.'],
+      ['width', 'Resting open width in pixels.'],
+      ['corner', 'Field corner radius from 0 to 24.'],
+      ['placeholder', 'Input placeholder and accessible search name.'],
+      ['onSearch', 'Called with the trimmed query when Enter is pressed.'],
+      ['className', 'Additional classes for the outer control.'],
+    ],
+    selectors: [
+      ['.novamotion-seek-skin', 'Change the field surface, border, radius, and shadow.'],
+      ['.novamotion-seek-lens', 'Customize the search mark stroke and size.'],
+      ['.novamotion-seek-field', 'Change input text, padding, caret, and placeholder styling.'],
+    ],
+    source: 'packages/novamotion-ui/src/Seek.tsx',
+  },
   HeroVideoDialog: {
     attributes: [
       ['animationStyle', 'Animation used when opening and closing the video dialog.'],
@@ -361,6 +453,18 @@ const CUSTOMIZATION_GUIDES = {
       ['className', 'Additional Tailwind classes for the component wrapper.'],
     ],
     source: 'packages/novamotion-ui/src/DynamicIsland.tsx',
+  },
+  Huddle: {
+    attributes: [
+      ['className', 'Additional Tailwind classes for the room card.'],
+    ],
+    selectors: [
+      ['The root section className', 'Adjust the room card width, border, surface, padding, and shadow.'],
+      ['Participant avatar and sound-wave classes', 'Customize avatar sizing, active-speaker feedback, and waveform colors.'],
+      ['Mute and join button classes', 'Change the voice controls, active state, and focus treatment.'],
+    ],
+    source: 'components/Huddle.jsx',
+    installCommand: 'npm install @outpacelabs/avatars @phosphor-icons/react framer-motion',
   },
 };
 
@@ -976,6 +1080,12 @@ const COMPONENTS = {
     Component: SearchBar,
     type: 'search',
   },
+  seek: {
+    name: 'Seek',
+    description: 'A magnetic circular search control that expands into a spring-animated field.',
+    Component: Seek,
+    type: 'search',
+  },
   'autocomplete-search': {
     name: 'AutocompleteSearch',
     description: 'A keyboard-friendly search input with filtered, selectable suggestions.',
@@ -1025,6 +1135,12 @@ const COMPONENTS = {
     Component: ToastStack,
     type: 'feedback',
   },
+  huddle: {
+    name: 'Huddle',
+    description: 'A compact voice room with animated participants, speaker activity, mute, and join controls.',
+    Component: Huddle,
+    type: 'feedback',
+  },
   'scroll-reveal': {
     name: 'ScrollReveal',
     description: 'Content fades and slides into view when scrolled into the viewport.',
@@ -1066,6 +1182,39 @@ function getUsageCode(componentName, language, type, previewStyle = 'pill') {
     ScrollReveal: 'This section appears as you scroll.',
     ScrollParallax: 'Scroll to move this layer.',
   };
+
+  if (componentName === 'Seek') {
+    return `'use client';
+
+import { Seek } from "novamotion-ui";
+
+export default function Example() {
+  function handleSearch(query) {
+    console.log("Search:", query);
+  }
+
+  return (
+    <Seek
+      give={50}
+      spring={20}
+      width={240}
+      corner={24}
+      placeholder="Search"
+      onSearch={handleSearch}
+    />
+  );
+}`;
+  }
+
+  if (componentName === 'Huddle') {
+    return `'use client';
+
+import { Huddle } from "@/components/Huddle";
+
+export default function Example() {
+  return <Huddle />;
+}`;
+  }
 
   if (componentName === 'BentoDemo') {
     return `import { BentoDemo } from "novamotion-ui";
@@ -1924,7 +2073,11 @@ export default function ComponentDetail({ slug }) {
           }[detail.type] ?? 'Components';
 
   const renderComponent = () =>
-    detail.name === 'BentoDemo' ? (
+    detail.name === 'FloatingNavbar' ? (
+      <FloatingProjectNav
+        onStartProject={() => setDetailNotice('Start a Project selected.')}
+      />
+    ) : detail.name === 'BentoDemo' ? (
       <BentoDemo className="w-full" />
     ) : detail.name === 'ActivityGrid' ? (
       <ActivityGrid className="mx-auto w-full max-w-[760px]" />
@@ -1933,6 +2086,13 @@ export default function ComponentDetail({ slug }) {
         className="mx-auto"
         onSearch={(payload) =>
           setDetailNotice(`${payload.tab} search is ready.`)
+        }
+      />
+    ) : detail.name === 'Seek' ? (
+      <Preview
+        className="mx-auto"
+        onSearch={(query) =>
+          setDetailNotice(query ? `Search submitted: ${query}` : 'Enter a search query.')
         }
       />
     ) : detail.name === 'DeviceFrame' ? (
@@ -2092,9 +2252,11 @@ export default function ComponentDetail({ slug }) {
     .map(([itemSlug, item]) => ({ name: item.name, href: `/components/${itemSlug}` }));
 
   const isRegistryComponent = customization?.source?.startsWith('registry/');
-  const installCommand = isRegistryComponent
-    ? `npx shadcn@latest add @magicui/${slug}`
-    : INSTALL_COMMAND;
+  const installCommand =
+    customization?.installCommand ??
+    (isRegistryComponent
+      ? `npx shadcn@latest add @magicui/${slug}`
+      : INSTALL_COMMAND);
   const accordionSections = [
     {
       id: 'install',
@@ -2196,15 +2358,19 @@ export default function ComponentDetail({ slug }) {
   ];
 
   const previewContent = (
-    <GsapInteractive key={previewRevision} className="w-full">
+    <div key={previewRevision} className="w-full">
       {detail.devicePreview ? (
         <ResponsivePreview device={device}>{renderComponent()}</ResponsivePreview>
       ) : (
-        <div className="flex min-h-[360px] w-full items-center justify-center p-5 sm:p-8">
+        <div
+          className={`flex min-h-[360px] w-full items-center justify-center ${
+            detail.name === 'FloatingNavbar' ? 'p-2 sm:p-4' : 'p-5 sm:p-8'
+          }`}
+        >
           <div className="w-full flex items-center justify-center">{renderComponent()}</div>
         </div>
       )}
-    </GsapInteractive>
+    </div>
   );
 
   return (

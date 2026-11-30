@@ -74,6 +74,7 @@ import {
   Social,
   RatingInput,
   SearchBar,
+  Seek,
   Toast,
   WaveDotsLoader,
 } from 'novamotion-ui';
@@ -83,6 +84,7 @@ import DUO_FLIP_IMAGES from './duoFlipImages';
 import { AnimatedListDemo } from './AnimatedListDemo';
 import { HeroVideoDialogDemo } from './HeroVideoDialogDemo';
 import TravelSearch from './TravelSearch';
+import { Huddle } from './Huddle';
 
 const CATEGORIES = [
   { name: 'All', count: 80 },
@@ -223,6 +225,7 @@ const FORM_COMPONENTS = [
 const SEARCH_COMPONENTS = [
   { slug: 'travel-search', name: 'TravelSearch', description: 'A responsive travel search with flight, visa, hotel, and holiday tabs.' },
   { slug: 'search-bar', name: 'SearchBar', description: 'A compact search field with clear and submit actions.' },
+  { slug: 'seek', name: 'Seek', description: 'A magnetic circular search control that expands into a spring-animated field.' },
   { slug: 'autocomplete-search', name: 'AutocompleteSearch', description: 'A keyboard-friendly search input with selectable suggestions.' },
 ];
 
@@ -240,6 +243,7 @@ const FEEDBACK_COMPONENTS = [
   { slug: 'rating-input', name: 'RatingInput', description: 'Collect an interactive, accessible star rating.' },
   { slug: 'toast', name: 'Toast', description: 'Explore five animated notification styles: success, info, warning, error, and loading.' },
   { slug: 'toast-stack', name: 'ToastStack', description: 'A draggable animated toast stack with timers, actions, and a compact folded state.' },
+  { slug: 'huddle', name: 'Huddle', description: 'A compact voice room with animated participants, speaker activity, mute, and join controls.' },
 ];
 
 const SCROLL_COMPONENTS = [
@@ -325,11 +329,13 @@ const COMPONENT_PREVIEWS = {
   DeviceFrame,
   TravelSearch,
   SearchBar,
+  Seek,
   AutocompleteSearch,
   BarChart,
   LineChart,
   DonutChart,
   RatingInput,
+  Huddle,
   Toast,
   ToastStack,
   ScrollReveal,
