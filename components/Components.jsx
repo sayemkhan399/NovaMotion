@@ -48,6 +48,7 @@ import {
   OTPInput,
   ParallaxImage,
   ParticleBackground,
+  PaymentForm,
   PriceCalendar,
   ProgressBar,
   ProgressRingLoader,
@@ -87,9 +88,9 @@ import TravelSearch from './TravelSearch';
 import { Huddle } from './Huddle';
 
 const CATEGORIES = [
-  { name: 'All', count: 80 },
+  { name: 'All', count: 81 },
   { name: 'Buttons', count: 8 },
-  { name: 'Cards', count: 10 },
+  { name: 'Cards', count: 11 },
   { name: 'Search', count: 3 },
   { name: 'Frames', count: 1 },
   { name: 'Text', count: 5 },
@@ -146,6 +147,7 @@ const CARD_COMPONENTS = [
   { slug: 'gradient-card', name: 'GradientCard', description: 'A vivid gradient edge frames the card.' },
   { slug: 'course-card', name: 'CourseCard', description: 'A responsive course card with a layered wave illustration.' },
   { slug: 'booking-card', name: 'BookingCard', description: 'An animated appointment card for choosing a date and time.' },
+  { slug: 'payment-form', name: 'PaymentForm', description: 'A polished animated payment form with card validation and a confirmation flow.' },
   { slug: 'pro-upgrade-card', name: 'ProUpgradeCard', description: 'A premium upgrade card with feature highlights and dual actions.' },
 ];
 
@@ -279,6 +281,7 @@ const COMPONENT_PREVIEWS = {
   AnimatedList: AnimatedListDemo,
   ActivityGrid,
   BookingCard,
+  PaymentForm,
   ProUpgradeCard,
   TypewriterText,
   TextReveal,
@@ -455,41 +458,8 @@ export default function Components() {
 
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:gap-8">
         <aside className="w-full shrink-0 lg:sticky lg:top-6 lg:w-[238px]">
-          <div className="rounded-[22px] border border-black/[0.06] bg-white p-4 shadow-[0_8px_28px_rgba(0,0,0,0.035)]">
-          <div className="relative mb-5">
-            <svg
-              className="w-4 h-4 text-[#71717A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Search components"
-              placeholder="Search components..."
-              className="w-full rounded-xl border border-transparent bg-[#F4F4F5] py-3 pl-10 pr-10 text-[13px] text-[#18181B] transition-all placeholder:text-[#71717A] focus:border-[#E4E4E7] focus:bg-white focus:outline-none focus:ring-4 focus:ring-black/[0.03]"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                aria-label="Clear component search"
-                onClick={clearSearch}
-                className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-lg text-[#71717A] transition-colors hover:bg-white hover:text-[#18181B]"
-              >
-                <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="m18 6-12 12M6 6l12 12" />
-                </svg>
-              </button>
-            )}
-          </div>
+          <div className="rounded-[22px] border border-black/[0.06] bg-white p-4 ">
+
 
           <div className="mb-3 flex items-center justify-between px-1">
             <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A1A1AA]">
@@ -630,7 +600,9 @@ export default function Components() {
                               : 'bg-[#F8F8F8]'
                         }`}
                       >
-                        {component.name === 'BookingCard' ? (
+                        {component.name === 'PaymentForm' ? (
+                          <PaymentForm className="w-full" />
+                        ) : component.name === 'BookingCard' ? (
                           <BookingCard className="w-full" />
                         ) : component.name === 'BentoDemo' ? (
                           <BentoDemo className="w-full" />

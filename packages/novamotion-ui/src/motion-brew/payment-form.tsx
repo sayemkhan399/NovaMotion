@@ -426,17 +426,17 @@ function Field({
       <motion.div
         animate={shake}
         className={cn(
-          "relative h-14 rounded-full bg-zinc-100 transition-colors duration-200 dark:bg-white/6",
+          "relative h-14 rounded-full bg-zinc-100 transition-colors duration-200",
           !isFocused &&
             !disabled &&
-            "hover:bg-zinc-200/70 dark:hover:bg-white/10",
+            "hover:bg-zinc-200/70",
         )}
       >
         {isFocused && (
           <motion.span
             layoutId={`${uid}-ring`}
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-inset ring-[#242423] dark:ring-white"
+            className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-inset ring-[#242423]"
             transition={still ? { duration: 0 } : RING}
           />
         )}
@@ -452,8 +452,8 @@ function Field({
           className={cn(
             "pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 transition-colors duration-200",
             isFocused
-              ? "text-zinc-900 dark:text-zinc-100"
-              : "text-zinc-400 dark:text-zinc-500",
+              ? "text-zinc-900"
+              : "text-zinc-400",
           )}
         >
           {/* Every icon answers focus the same way: a quick pop with a small tilt. */}
@@ -472,7 +472,7 @@ function Field({
         </span>
         <motion.label
           htmlFor={inputId}
-          className="pointer-events-none absolute left-[52px] top-1/2 origin-left -translate-y-1/2 text-sm text-zinc-500 dark:text-zinc-400"
+          className="pointer-events-none absolute left-[52px] top-1/2 origin-left -translate-y-1/2 text-sm text-zinc-500"
           initial={false}
           animate={{ y: floated ? -11 : 0, scale: floated ? 12 / 14 : 1 }}
           transition={
@@ -501,7 +501,7 @@ function Field({
           aria-invalid={showError || undefined}
           aria-describedby={showError ? `${inputId}-error` : undefined}
           className={cn(
-            "absolute inset-0 w-full rounded-full bg-transparent pb-1.5 pl-[52px] pt-5 text-base tabular-nums text-zinc-900 outline-none placeholder:text-transparent disabled:cursor-not-allowed dark:text-zinc-100",
+            "absolute inset-0 w-full rounded-full bg-transparent pb-1.5 pl-[52px] pt-5 text-base tabular-nums text-zinc-900 outline-none placeholder:text-transparent disabled:cursor-not-allowed",
             wide ? "pr-32" : "pr-14",
           )}
 
@@ -729,7 +729,7 @@ function ContinueButton({
       type="button"
       onClick={onClick}
       whileTap={still ? undefined : { scale: 0.97 }}
-      className="group flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:bg-white dark:text-zinc-900 dark:focus-visible:ring-offset-zinc-900"
+      className="group flex h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#242423] px-5 text-sm font-medium text-white outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2"
     >
       {label}
       <span aria-hidden className="relative size-4 shrink-0 overflow-hidden">
@@ -790,7 +790,7 @@ function Confirmation({
       }
       transition={{ duration: 0.4, ease: GLIDE, delay: still ? 0 : 0.45 }}
     >
-      <div className="flex flex-1 flex-col items-center justify-center rounded-[22px] bg-[#242423]/[0.035] px-4 pb-5 pt-6 text-center dark:bg-white/5">
+      <div className="flex flex-1 flex-col items-center justify-center rounded-[22px] bg-[#242423]/[0.035] px-4 pb-5 pt-6 text-center">
         <SuccessSeal accent={SUCCESS} still={still} />
         <p
           ref={heading}
@@ -803,14 +803,14 @@ function Confirmation({
           initial={still ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: GLIDE, delay: still ? 0 : 1.15 }}
-          className="mt-2 flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-xs text-zinc-500 shadow-[0_1px_2px_rgba(0,0,0,0.06)] dark:bg-zinc-800 dark:text-zinc-400"
+          className="mt-2 flex items-center gap-2 rounded-full bg-white py-1 pl-1 pr-3 text-xs text-zinc-500 shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
         >
           {brand && (
             <span className="grid origin-left scale-[0.8]">
               <BrandLogo brand={brand} />
             </span>
           )}
-          <span className="font-medium tabular-nums text-zinc-900 dark:text-zinc-100">
+          <span className="font-medium tabular-nums text-zinc-900">
             •••• {last4}
           </span>
           <span aria-hidden>·</span>
@@ -822,7 +822,7 @@ function Confirmation({
           type="button"
           onClick={onAnother}
           whileTap={still ? undefined : { scale: 0.96 }}
-          className="group flex h-12 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-4 text-sm font-medium outline-none transition-colors hover:bg-zinc-200/80 focus-visible:ring-2 focus-visible:ring-zinc-400 dark:bg-white/6 dark:hover:bg-white/10"
+          className="group flex h-12 shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-zinc-100 px-4 text-sm font-medium outline-none transition-colors hover:bg-zinc-200/80 focus-visible:ring-2 focus-visible:ring-zinc-400"
         >
           <Plus
             className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:rotate-90"
@@ -924,7 +924,7 @@ export const PaymentForm = React.forwardRef<HTMLFormElement, PaymentFormProps>(
       <div
         ref={card}
         className={cn(
-          "relative w-[400px] max-w-full overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)] dark:bg-zinc-900 dark:text-zinc-100",
+          "relative w-[400px] max-w-full overflow-hidden rounded-3xl bg-white text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-16px_rgba(0,0,0,0.18)]",
           className,
         )}
       >
@@ -956,7 +956,7 @@ export const PaymentForm = React.forwardRef<HTMLFormElement, PaymentFormProps>(
         >
           <motion.div variants={still ? undefined : ROW}>
             <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-            <p className="mt-1 text-base leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <p className="mt-1 text-base leading-relaxed text-zinc-500">
               {subtitle}
             </p>
           </motion.div>
@@ -1096,8 +1096,8 @@ export const PaymentForm = React.forwardRef<HTMLFormElement, PaymentFormProps>(
                 className={cn(
                   "relative flex h-6 w-10 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200",
                   save
-                    ? "justify-end bg-[#242423] dark:bg-white"
-                    : "justify-start bg-zinc-200 dark:bg-white/15",
+                    ? "justify-end bg-[#242423]"
+                    : "justify-start bg-zinc-200",
                 )}
               >
                 <motion.span
@@ -1107,7 +1107,7 @@ export const PaymentForm = React.forwardRef<HTMLFormElement, PaymentFormProps>(
                       ? { duration: 0 }
                       : { type: "spring", stiffness: 600, damping: 32 }
                   }
-                  className="block size-5 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] group-active:w-6 dark:bg-zinc-900"
+                  className="block size-5 rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] group-active:w-6"
                 />
               </span>
             </button>
@@ -1131,7 +1131,7 @@ export const PaymentForm = React.forwardRef<HTMLFormElement, PaymentFormProps>(
               }}
               transition={{ duration: still ? 0 : 0.3, ease: GLIDE }}
               className={cn(
-                "mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+                "mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2",
                 ready && !locked ? "cursor-pointer" : "cursor-default",
               )}
             >

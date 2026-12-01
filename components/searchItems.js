@@ -17,6 +17,7 @@ export const COMPONENT_SLUGS = [
   'gradient-card',
   'course-card',
   'booking-card',
+  'payment-form',
   'pro-upgrade-card',
   'bento-demo',
   'animated-list',

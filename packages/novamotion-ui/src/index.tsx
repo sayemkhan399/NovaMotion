@@ -37,6 +37,8 @@ export type { SocialProps } from "./Social.js";
 export type { SocialProvider } from "./SocialProviderIcon.js";
 export { BookingCard } from "./BookingCard.js";
 export type { BookingCardProps, BookingSlot } from "./BookingCard.js";
+export { PaymentForm } from "./motion-brew/payment-form.js";
+export type { PaymentDetails, PaymentFormProps } from "./motion-brew/payment-form.js";
 export { GsapInteractive } from "./GsapInteractive.js";
 export { MonthCalendar } from "./MonthCalendar.js";
 export type { MonthCalendarProps } from "./MonthCalendar.js";

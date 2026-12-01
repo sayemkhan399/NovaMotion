@@ -55,6 +55,7 @@ import {
   OTPInput,
   ParallaxImage,
   ParticleBackground,
+  PaymentForm,
   PriceCalendar,
   ProgressBar,
   ProgressRingLoader,
@@ -269,6 +270,24 @@ const CUSTOMIZATION_GUIDES = {
       ['The booking button className', 'Customize the primary action and focus ring.'],
     ],
     source: 'packages/novamotion-ui/src/BookingCard.tsx',
+  },
+  PaymentForm: {
+    attributes: [
+      ['title / subtitle', 'Heading and supporting text above the payment fields.'],
+      ['cta / doneLabel', 'Button copy before and after the card is saved.'],
+      ['defaultSave', 'Whether saving the card for future purchases starts enabled.'],
+      ['continueLabel', 'Label for the confirmation action.'],
+      ['onSubmit', 'Async callback receiving the card details. Rejections return the form to the editable state.'],
+      ['onContinue', 'Callback invoked when the confirmation continue button is pressed.'],
+      ['className', 'Tailwind classes applied to the outer payment card.'],
+    ],
+    selectors: [
+      ['The root div className', 'Change card width, padding, border, background, and shadow.'],
+      ['Field row classes', 'Adjust pill height, radius, border, icon, and focus-ring appearance.'],
+      ['Save switch classes', 'Change track and thumb sizing or selected and resting colors.'],
+      ['Submit button classes', 'Change the idle, ready, loading, and success button states.'],
+    ],
+    source: 'packages/novamotion-ui/src/motion-brew/payment-form.tsx',
   },
   SearchBar: {
     attributes: [
@@ -735,6 +754,12 @@ const COMPONENTS = {
     name: 'BookingCard',
     description: 'An animated booking flow for selecting an available date and time, with an async callback for submitting reservations.',
     Component: BookingCard,
+    type: 'card',
+  },
+  'payment-form': {
+    name: 'PaymentForm',
+    description: 'A polished GSAP and Motion payment form with card formatting, validation, save toggle, loading, and confirmation states.',
+    Component: PaymentForm,
     type: 'card',
   },
   'pro-upgrade-card': {
@@ -1673,6 +1698,50 @@ export default function BookingPage() {
 }`;
     }
 
+    if (componentName === 'PaymentForm') {
+      if (language === 'TSX') {
+        return `import { PaymentForm, type PaymentDetails } from "novamotion-ui";
+
+async function saveCard(details: PaymentDetails) {
+    const response = await fetch("/api/payment-methods", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(details),
+    });
+    if (!response.ok) throw new Error("Could not save this card");
+}
+
+export default function Checkout() {
+    return (
+      <PaymentForm
+        onSubmit={saveCard}
+        onContinue={() => console.log("Continue to checkout")}
+      />
+    );
+}`;
+      }
+
+      return `import { PaymentForm } from "novamotion-ui";
+
+async function saveCard(details) {
+    const response = await fetch("/api/payment-methods", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(details),
+    });
+    if (!response.ok) throw new Error("Could not save this card");
+}
+
+export default function Checkout() {
+    return (
+      <PaymentForm
+        onSubmit={saveCard}
+        onContinue={() => console.log("Continue to checkout")}
+      />
+    );
+}`;
+    }
+
     return `import { BookingCard } from "novamotion-ui";
 
 async function handleBooking(slot) {
@@ -2133,6 +2202,15 @@ export default function ComponentDetail({ slug }) {
           setDetailNotice('Connect onAddToCalendar to your calendar flow.')
         }
       />
+    ) : detail.name === 'PaymentForm' ? (
+      <Preview
+        className="mx-auto w-full max-w-[400px]"
+        onSubmit={async (details) => {
+          await new Promise((resolve) => window.setTimeout(resolve, 900));
+          setDetailNotice(`Demo card ending in ${details.number.slice(-4)} saved.`);
+        }}
+        onContinue={() => setDetailNotice('Continue to checkout selected.')}
+      />
     ) : detail.name === 'CourseCard' ? (
       <Preview
         className="mx-auto"
@@ -2364,7 +2442,11 @@ export default function ComponentDetail({ slug }) {
       ) : (
         <div
           className={`flex min-h-[360px] w-full items-center justify-center ${
-            detail.name === 'FloatingNavbar' ? 'p-2 sm:p-4' : 'p-5 sm:p-8'
+            detail.name === 'PaymentForm'
+              ? 'rounded-3xl bg-white p-5 sm:p-8'
+              : detail.name === 'FloatingNavbar'
+                ? 'p-2 sm:p-4'
+                : 'p-5 sm:p-8'
           }`}
         >
           <div className="w-full flex items-center justify-center">{renderComponent()}</div>
